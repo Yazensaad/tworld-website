@@ -337,9 +337,6 @@ def p_hse(lang):
 def p_cert(lang):
     rows = [(L(lang, "Company registration — Kurdistan Region", "تسجيل الشركة — إقليم كوردستان"), L(lang, "Ministry of Trade and Industry, KRG", "وزارة التجارة والصناعة، حكومة الإقليم"), "ok", L(lang, "Registered", "مسجّلة")),
             (L(lang, "Registered vendor", "مورّد مسجّل"), L(lang, "KAR Group", "مجموعة كار"), "ok", L(lang, "Active", "فعّال")),
-            (L(lang, "Chamber of Commerce membership", "عضوية غرفة التجارة"), L(lang, "Erbil / Baghdad", "أربيل / بغداد"), "prog", L(lang, "In progress", "قيد الإنجاز")),
-            (L(lang, "Contractor classification", "تصنيف المقاولين"), L(lang, "Ministry of Planning", "وزارة التخطيط"), "prog", L(lang, "In progress", "قيد الإنجاز")),
-            (L(lang, "Tax ID / clearance", "الرقم الضريبي / براءة الذمة"), L(lang, "General Commission for Taxes", "الهيئة العامة للضرائب"), "prog", L(lang, "In progress", "قيد الإنجاز")),
             (L(lang, "Avetta supplier prequalification", "التأهيل المسبق في Avetta"), L(lang, "Oil & gas operators", "شركات النفط والغاز"), "prog", L(lang, "In progress", "قيد الإنجاز")),
             (L(lang, "HSE Management System", "نظام إدارة السلامة"), "TW-HSE-MAN-001 Rev.0", "ok", L(lang, "In place", "مطبّق")),
             (L(lang, "QA/QC Management System", "نظام إدارة الجودة"), "TW-QA-MAN-001 Rev.0", "ok", L(lang, "In place", "مطبّق")),
