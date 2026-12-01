@@ -335,7 +335,11 @@ def p_hse(lang):
 
 
 def p_cert(lang):
-    rows = [(L(lang, "Company registration — Kurdistan Region", "تسجيل الشركة — إقليم كوردستان"), L(lang, "Ministry of Trade and Industry, KRG", "وزارة التجارة والصناعة، حكومة الإقليم"), "ok", L(lang, "Registered", "مسجّلة")),
+    rows = [(L(lang, "Company registration — Kurdistan Region", "تسجيل الشركة — إقليم كوردستان"), L(lang, "Ministry of Trade and Industry, KRG — Reg. No. 12296, 10 Feb 2011 · private limited company, capital IQD 150,000,000", "وزارة التجارة والصناعة، حكومة الإقليم — رقم التسجيل 12296 بتاريخ 10/2/2011 · شركة خاصة محدودة برأس مال 150,000,000 دينار"), "ok", L(lang, "Registered", "مسجّلة")),
+            (L(lang, "Contractor classification", "تصنيف المقاولين"), L(lang, "Grade 3 — Electrical & Mechanical works", "الدرجة الثالثة — الأعمال الكهربائية والميكانيكية"), "ok", L(lang, "Classified", "مصنّفة")),
+            (L(lang, "Kurdistan Contractors Union — Erbil", "اتحاد مقاولي كوردستان — فرع أربيل"), L(lang, "Member No. 1467", "عضوية رقم 1467"), "ok", L(lang, "Member", "عضو")),
+            (L(lang, "Companies income tax — Erbil", "ضريبة دخل الشركات — أربيل"), L(lang, "Companies Income Tax Directorate, Erbil", "مديرية ضريبة دخل الشركات، أربيل"), "ok", L(lang, "Registered", "مسجّلة")),
+            (L(lang, "Legal adviser", "المستشار القانوني"), L(lang, "Appointed through the Kurdistan Bar Association", "معيّن عبر نقابة محامي كوردستان"), "ok", L(lang, "Appointed", "معيّن")),
             (L(lang, "Registered vendor", "مورّد مسجّل"), L(lang, "KAR Group", "مجموعة كار"), "ok", L(lang, "Active", "فعّال")),
             (L(lang, "Avetta supplier prequalification", "التأهيل المسبق في Avetta"), L(lang, "Oil & gas operators", "شركات النفط والغاز"), "prog", L(lang, "In progress", "قيد الإنجاز")),
             (L(lang, "HSE Management System", "نظام إدارة السلامة"), "TW-HSE-MAN-001 Rev.0", "ok", L(lang, "In place", "مطبّق")),
