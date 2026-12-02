@@ -200,16 +200,16 @@ SVCS = [("svc-engineering.jpg", ("Engineering & planning", "الهندسة وا�
 
 REG = [("2023–24", ("Water Injection Project: mechanical, E&I construction and commissioning", "مشروع حقن الماء: إنشاء وتشغيل الميكانيك والكهرباء والآلات الدقيقة"), ("Kurdistan Region", "إقليم كوردستان"), ("KAR Group", "مجموعة كار"), "oil", "pr-waterinj.jpg"),
        ("2022", ("Nada new factory, construction works", "مصنع ندى الجديد، أعمال إنشائية"), ("Iraq", "العراق"), ("Nada Factory", "مصنع ندى"), "ind", "pr-nada.jpg"),
-       ("2019–21", ("Al-Muthanna, Al-Shatra and Al-Hilla 400/132 kV substations", "محطات تحويل 400/132 ك.ف في المثنى والشطرة والحلة"), ("Southern Iraq", "جنوب العراق"), ("Elsewedy Electric", "السويدي إلكتريك"), "power", "pr-elsewedy.jpg"),
-       ("2019", ("Amine Unit-2, Khormala Dome", "وحدة الأمين-2، قبة خورمالة"), ("Erbil", "أربيل"), ("KAR Group", "مجموعة كار"), "oil", "pr-amine2.jpg"),
+       ("2019–21", ("Al-Muthanna, Al-Shatra and Al-Hilla 400/132 kV substations — construction, pre-commissioning & commissioning", "محطات تحويل 400/132 ك.ف في المثنى والشطرة والحلة — إنشاء وما قبل التشغيل والتشغيل"), ("Southern Iraq", "جنوب العراق"), ("Elsewedy Electric", "السويدي إلكتريك"), "power", "pr-elsewedy.jpg"),
+       ("2019", ("Amine Unit-2, Khormala Dome — construction, pre-commissioning & commissioning", "وحدة الأمين-2، قبة خورمالة — إنشاء وما قبل التشغيل والتشغيل"), ("Erbil", "أربيل"), ("KAR Group", "مجموعة كار"), "oil", "pr-amine2.jpg"),
        ("2018", ("Shekhan construction contract", "عقد إنشاءات الشيخان"), ("Kurdistan Region", "إقليم كوردستان"), ("KAR Group", "مجموعة كار"), "oil", "pr-shekhan.jpg"),
        ("2018", ("Aldanon new factory, construction works", "مصنع الدانون الجديد، أعمال إنشائية"), ("Iraq", "العراق"), ("Aldanon Co.", "شركة الدانون"), "ind", "pr-aldanon.jpg"),
-       ("2017", ("Amine Unit-1, Khormala Dome", "وحدة الأمين-1، قبة خورمالة"), ("Erbil", "أربيل"), ("KAR Group", "مجموعة كار"), "oil", "pr-amine1.jpg"),
+       ("2017", ("Amine Unit-1, Khormala Dome — construction, pre-commissioning & commissioning", "وحدة الأمين-1، قبة خورمالة — إنشاء وما قبل التشغيل والتشغيل"), ("Erbil", "أربيل"), ("KAR Group", "مجموعة كار"), "oil", "pr-amine1.jpg"),
        ("2014", ("New Taza Power Plant", "محطة تازة الجديدة"), ("Kirkuk", "كركوك"), ("", ""), "power", "pr-newtaza.jpg"),
        ("2013–14", ("Rumaila Gas Power Plant, 1,450 MW", "محطة الرميلة الغازية، 1450 ميغاواط"), ("Basra", "البصرة"), ("", ""), "power", "pr-rumaila.jpg"),
-       ("2013", ("Erbil Refinery Stage 3", "مصفى أربيل المرحلة 3"), ("Erbil", "أربيل"), ("", ""), "oil", "pr-erbilref-units.jpg"),
-       ("2011–13", ("Erbil Refinery Stages 1 and 2", "مصفى أربيل المرحلتان 1 و2"), ("Erbil", "أربيل"), ("", ""), "oil", "pr-erbilref12.jpg"),
-       ("2010–17", ("Erbil Refinery Units 2, 3, 4 and 5 (A, B, C)", "مصفى أربيل الوحدات 2 و3 و4 و5 (A وB وC)"), ("Erbil", "أربيل"), ("", ""), "oil", "pr-erbilref-units.jpg"),
+       ("2013", ("Erbil Refinery Stage 3 — construction, pre-commissioning & commissioning", "مصفى أربيل المرحلة 3 — إنشاء وما قبل التشغيل والتشغيل"), ("Erbil", "أربيل"), ("", ""), "oil", "pr-erbilref-units.jpg"),
+       ("2011–13", ("Erbil Refinery Stages 1 and 2 — construction, pre-commissioning & commissioning", "مصفى أربيل المرحلتان 1 و2 — إنشاء وما قبل التشغيل والتشغيل"), ("Erbil", "أربيل"), ("", ""), "oil", "pr-erbilref12.jpg"),
+       ("2010–17", ("Erbil Refinery Units 2, 3, 4 and 5 (A, B, C) — construction, pre-commissioning & commissioning", "مصفى أربيل الوحدات 2 و3 و4 و5 (A وB وC) — إنشاء وما قبل التشغيل والتشغيل"), ("Erbil", "أربيل"), ("", ""), "oil", "pr-erbilref-units.jpg"),
        ("2010–11", ("Civil works for 30-ton boiler, Baiji Refinery", "أعمال مدنية لمرجل 30 طن، مصفى بيجي"), ("Baiji", "بيجي"), ("North Refineries Co.", "شركة مصافي الشمال"), "oil", "pr-baiji.jpg"),
        ("2009–10", ("Sulaymaniyah Gas Power Plant", "محطة السليمانية الغازية"), ("Sulaymaniyah", "السليمانية"), ("", ""), "power", "pr-sulaymaniyah.jpg"),
        ("2009–10", ("Steel structure, firefighting truck loading area", "هيكل حديدي، منطقة تحميل صهاريج الإطفاء"), ("Iraq", "العراق"), ("North Refineries Co.", "شركة مصافي الشمال"), "oil", "pr-nrc-steel.jpg"),
@@ -297,7 +297,7 @@ def p_services(lang):
 def p_projects(lang):
     btn = f'<button data-f="all" aria-pressed="true">{L(lang, "All", "الكل")}</button>' + "".join(f'<button data-f="{k}" aria-pressed="false">{L(lang, *v)}</button>' for k, v in SECT.items())
     rows = "".join(f'<tr data-s="{s}"><td class="img"><img src="/{im}" alt="" loading="lazy"></td><td class="y"><span class="ltr">{y}</span></td><td>{L(lang, *n)}</td><td>{L(lang, *loc)}</td><td>{L(lang, *c)}</td><td><span class="tag t-{s}">{L(lang, *SECT[s])}</span></td></tr>' for y, n, loc, c, s, im in REG)
-    gal = [("pr-compressor.jpg", ("Recycle (H₂) gas compressor packages ×4, Erbil Refinery", "حزم كابسات غاز التدوير (H₂) ×4، مصفى أربيل")), ("pr-khormala-ff.jpg", ("Firefighting PE network, Khormala Power Station", "شبكة إطفاء من البولي إثيلين، محطة كهرباء خورمالة")), ("pr-amine2.jpg", ("Amine Unit-2, Khormala Dome", "وحدة الأمين-2، قبة خورمالة"))]
+    gal = [("pr-compressor.jpg", ("Recycle (H₂) gas compressor packages ×4, Erbil Refinery", "حزم كابسات غاز التدوير (H₂) ×4، مصفى أربيل")), ("pr-khormala-ff.jpg", ("Firefighting PE network, Khormala Power Station", "شبكة إطفاء من البولي إثيلين، محطة كهرباء خورمالة")), ("pr-amine2.jpg", ("Amine Unit-2, Khormala Dome — construction, pre-commissioning & commissioning", "وحدة الأمين-2، قبة خورمالة — إنشاء وما قبل التشغيل والتشغيل"))]
     g = "".join(f'<figure><img src="/{i}" alt="" loading="lazy" style="aspect-ratio:4/3"><figcaption>{L(lang, *t)}</figcaption></figure>' for i, t in gal)
     body = hero(lang, "pr-rumaila.jpg", L(lang, "Projects", "المشاريع"), L(lang, "21 projects since 2004", "21 مشروعاً منذ 2004"),
                 L(lang, "Oil & gas, power, water and industrial projects across Iraq, from Basra to the Kurdistan Region.", "مشاريع نفط وغاز وطاقة ومياه وصناعة في عموم العراق، من البصرة إلى إقليم كوردستان.")) + f"""
