@@ -193,7 +193,7 @@ def cta(lang):
 SVCS = [("svc-engineering.jpg", ("Engineering & planning", "الهندسة والتخطيط"), ("Feasibility, detailed design, calculations, and licensed planning and scheduling.", "دراسات الجدوى والتصميم التفصيلي والحسابات، والتخطيط والجدولة ببرامج مرخّصة.")),
         ("svc-procurement.jpg", ("Procurement", "التجهيز"), ("Sourcing, vendor management and on-time delivery of materials and equipment.", "توفير المواد والمعدات وإدارة الموردين والتسليم في الوقت المحدد.")),
         ("svc-construction.jpg", ("Construction", "الإنشاء"), ("Civil works, steel structures, piping, and mechanical, electrical and instrumentation installation.", "الأعمال المدنية والهياكل الحديدية والأنابيب وتنصيب الميكانيك والكهرباء والآلات الدقيقة.")),
-        ("svc-commissioning.jpg", ("E&I and commissioning", "الكهرباء والتشغيل"), ("Switchgear, transformers, cabling, loop checks, pre-commissioning, commissioning and start-up.", "السويجات والمحولات والكيبلات وفحص الحلقات وما قبل التشغيل والتشغيل وبدء العمل.")),
+        ("svc-commissioning.jpg", ("Pre-commissioning & commissioning", "ما قبل التشغيل والتشغيل"), ("Electrical, instrumentation and mechanical systems: checks, loop tests, pressure tests, energisation, start-up and handover.", "أنظمة الكهرباء والآلات الدقيقة والميكانيك: الفحوصات وفحص الحلقات وفحص الضغط والتغذية وبدء التشغيل والتسليم.")),
         ("svc-rotating.jpg", ("Rotating equipment", "المعدات الدوّارة"), ("Installation, laser alignment, run tests and overhaul of pumps, compressors and turbines.", "تنصيب ومحاذاة بالليزر وفحص تشغيل وعَمرة المضخات والكابسات والتوربينات.")),
         ("svc-maintenance.jpg", ("Maintenance", "الصيانة"), ("Preventive and corrective maintenance, shutdown support and plant rehabilitation.", "الصيانة الوقائية والتصحيحية ودعم التوقفات وإعادة تأهيل المحطات.")),
         ("svc-manpower.jpg", ("Manpower supply", "تجهيز الكوادر"), ("Engineers, supervisors, technicians and skilled crews for projects and shutdowns.", "مهندسون ومشرفون وفنيون وفرق ماهرة للمشاريع والتوقفات."))]
@@ -235,7 +235,7 @@ def p_index(lang):
     body = f"""<section class="hero" style="padding:0"><img src="/hero.jpg" alt="" fetchpriority="high">
 <div class="wrap"><div class="kicker" style="color:#9DBBE0">{L(lang, "Electro-mechanical contractor · Iraq", "مقاول كهروميكانيكي · العراق")}</div>
 <h1>{L(lang, "Power. Oil. Built and started up.", "طاقة. نفط. نبنيها ونشغّلها.")}</h1>
-<p>{L(lang, "Mechanical, electrical and instrumentation construction and commissioning for power stations, refineries, substations and water plants across Iraq.", "إنشاء وتشغيل الأعمال الميكانيكية والكهربائية والآلات الدقيقة لمحطات الطاقة والمصافي ومحطات التحويل ومحطات المياه في عموم العراق.")}</p>
+<p>{L(lang, "Mechanical, electrical and instrumentation construction, pre-commissioning and commissioning for power stations, refineries, substations and water plants across Iraq.", "إنشاء الأعمال الميكانيكية والكهربائية والآلات الدقيقة وما قبل التشغيل والتشغيل لمحطات الطاقة والمصافي ومحطات التحويل ومحطات المياه في عموم العراق.")}</p>
 <div class="actions"><a class="btn red" href="{url(lang, 'contact')}">{L(lang, "Request a quotation", "اطلب عرض سعر")}</a><a class="btn glass" href="{url(lang, 'projects')}">{L(lang, "See our projects", "شاهد مشاريعنا")}</a></div></div>
 <div class="facts"><div class="wrap">{fx}</div></div></section>
 <section><div class="wrap grid2"><div><div class="kicker">{L(lang, "About us", "من نحن")}</div><h2>{L(lang, "Two specialist firms, one contractor", "شركتان متخصصتان، مقاول واحد")}</h2></div>
