@@ -179,7 +179,7 @@ document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('clic
 """
 
 
-HERO_POS = {"team.jpg": "50% 15%", "svc-manpower.jpg": "50% 8%"}  # keep faces in frame
+HERO_POS = {"team.jpg": "50% 15%", "svc-manpower.jpg": "50% 38%", "eq-pumps.jpg": "50% 55%"}  # keep faces in frame
 
 
 def hero(lang, img, kicker, title, sub, small=True, extra=""):
@@ -285,7 +285,7 @@ def p_services(lang):
     sectors = L(lang, "Power generation · Substations & transmission · Refineries · Oil & gas field facilities · Water treatment · Industrial plants", "توليد الطاقة · محطات التحويل والنقل · المصافي · منشآت حقول النفط والغاز · معالجة المياه · المصانع")
     eq = [("eq-laser.jpg", ("Laser alignment", "المحاذاة بالليزر")), ("eq-pwht.jpg", ("Post-weld heat treatment", "المعالجة الحرارية بعد اللحام")), ("eq-magnetic.jpg", ("Magnetic particle testing", "الفحص بالجسيمات المغناطيسية")), ("eq-painting.jpg", ("Coating inspection", "فحص الطلاء"))]
     eqh = "".join(f'<figure><img src="/{i}" alt="{html.escape(L(lang, *t))}" loading="lazy" style="aspect-ratio:4/3"><figcaption>{L(lang, *t)}</figcaption></figure>' for i, t in eq)
-    body = hero(lang, "svc-construction.jpg", L(lang, "Services", "الخدمات"), L(lang, "From design to commissioning", "من التصميم إلى التسليم"),
+    body = hero(lang, "eq-pumps.jpg", L(lang, "Services", "الخدمات"), L(lang, "From design to commissioning", "من التصميم إلى التسليم"),
                 L(lang, "Engage us for a single scope or the full package: one contractor answers for design, supply, installation and commissioning.", "تعاقدوا معنا على جزء من الأعمال أو على المشروع كاملاً، ليتولى مقاول واحد مسؤولية التصميم والتجهيز والنصب والتشغيل التجريبي.")) + f"""
 <section><div class="wrap"><div class="grid3">{cards}<div class="card" style="background:var(--navy);color:#DCE6F2;border:0"><div class="in"><h3 style="color:#fff">{L(lang, "Sectors we serve", "القطاعات التي نخدمها")}</h3><p style="color:#DCE6F2">{sectors}</p></div></div></div></div></section>
 <section class="alt"><div class="wrap grid2"><div><div class="kicker">{L(lang, "Commissioning", "التشغيل")}</div><h2>{L(lang, "Our commissioning sequence", "مراحل التشغيل التجريبي")}</h2>
