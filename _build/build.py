@@ -179,8 +179,12 @@ document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('clic
 """
 
 
+HERO_POS = {"team.jpg": "50% 15%", "svc-manpower.jpg": "50% 8%"}  # keep faces in frame
+
+
 def hero(lang, img, kicker, title, sub, small=True, extra=""):
-    return f"""<section class="hero{' small' if small else ''}" style="padding:0"><img src="/{img}" alt="" fetchpriority="high">
+    pos = f' style="object-position:{HERO_POS[img]}"' if img in HERO_POS else ""
+    return f"""<section class="hero{' small' if small else ''}" style="padding:0"><img src="/{img}" alt="" fetchpriority="high"{pos}>
 <div class="wrap"><div class="kicker" style="color:#9DBBE0">{kicker}</div><h1>{title}</h1><p>{sub}</p>{extra}</div></section>"""
 
 
