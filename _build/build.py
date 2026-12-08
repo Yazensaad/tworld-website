@@ -81,6 +81,7 @@ figure{margin:0}figure img{border-radius:8px;width:100%;object-fit:cover}figcapt
 .tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;padding:3px 8px;border-radius:3px;white-space:nowrap}
 .t-oil{background:var(--navy)}.t-power{background:var(--blue)}.t-water{background:#2D8A8A}.t-ind{background:#8A5A1F}
 .table-wrap{overflow-x:auto}
+@media (max-width:700px){.reg.proj thead{display:none}.reg.proj,.reg.proj tbody,.reg.proj tr,.reg.proj td{display:block;width:100%}.reg.proj tr{padding:14px 0;border-bottom:1px solid var(--line)}.reg.proj tr[hidden]{display:none}.reg.proj td{border:0;padding:2px 0}.reg.proj td:empty,.reg.proj td.img{display:none}}
 .quote{background:var(--red);color:#fff;border-radius:8px;padding:28px 30px;font-family:var(--head);font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.3}
 .org{display:flex;flex-direction:column;align-items:center}
 .org .b{background:#fff;border:1.5px solid var(--blue);border-radius:6px;padding:12px 16px;text-align:center;font-weight:600;color:var(--navy);min-width:220px}
@@ -184,7 +185,7 @@ def hero(lang, img, kicker, title, sub, small=True, extra=""):
 
 
 def cta(lang):
-    return f"""<section><div class="wrap"><div class="cta"><div><h2>{L(lang, "Have a project coming up?", "عندك مشروع قريب؟")}</h2>
+    return f"""<section><div class="wrap"><div class="cta"><div><h2>{L(lang, "Have a project coming up?", "هل لديكم مشروع قادم؟")}</h2>
 <p>{L(lang, "Ask for a quotation or our prequalification documents.", "اطلب عرض سعر أو ملف التأهيل المسبق.")}</p></div>
 <div class="actions" style="margin:0"><a class="btn red" href="{url(lang, 'contact')}">{L(lang, "Contact us", "تواصل معنا")}</a>
 <a class="btn glass" href="/assets/docs/TW_Company_Profile_{'AR' if lang == 'ar' else 'EN'}.pdf" download>{L(lang, "Download company profile (PDF)", "تحميل الملف التعريفي (PDF)")}</a></div></div></div></section>"""
@@ -192,9 +193,9 @@ def cta(lang):
 
 SVCS = [("svc-engineering.jpg", ("Engineering & planning", "الهندسة والتخطيط"), ("Feasibility, detailed design, calculations, and licensed planning and scheduling.", "دراسات الجدوى والتصميم التفصيلي والحسابات، والتخطيط والجدولة ببرامج مرخّصة.")),
         ("svc-procurement.jpg", ("Procurement", "التجهيز"), ("Sourcing, vendor management and on-time delivery of materials and equipment.", "توفير المواد والمعدات وإدارة الموردين والتسليم في الوقت المحدد.")),
-        ("svc-construction.jpg", ("Construction", "الإنشاء"), ("Civil works, steel structures, piping, and mechanical, electrical and instrumentation installation.", "الأعمال المدنية والهياكل الحديدية والأنابيب وتنصيب الميكانيك والكهرباء والآلات الدقيقة.")),
-        ("svc-commissioning.jpg", ("Pre-commissioning & commissioning", "ما قبل التشغيل والتشغيل"), ("Electrical, instrumentation and mechanical systems: checks, loop tests, pressure tests, energisation, start-up and handover.", "أنظمة الكهرباء والآلات الدقيقة والميكانيك: الفحوصات وفحص الحلقات وفحص الضغط والتغذية وبدء التشغيل والتسليم.")),
-        ("svc-rotating.jpg", ("Rotating equipment", "المعدات الدوّارة"), ("Installation, laser alignment, run tests and overhaul of pumps, compressors and turbines.", "تنصيب ومحاذاة بالليزر وفحص تشغيل وعَمرة المضخات والكابسات والتوربينات.")),
+        ("svc-construction.jpg", ("Construction", "الإنشاء"), ("Civil works, steel structures, piping, and mechanical, electrical and instrumentation installation.", "الأعمال المدنية والهياكل الحديدية والأنابيب ونصب الأنظمة الميكانيكية والكهربائية والآلات الدقيقة.")),
+        ("svc-commissioning.jpg", ("Pre-commissioning & commissioning", "ما قبل التشغيل والتشغيل"), ("Electrical, instrumentation and mechanical systems: checks, loop tests, pressure tests, energisation, commissioning and handover.", "أنظمة الكهرباء والآلات الدقيقة والميكانيك: الفحوصات وفحص الحلقات وفحص الضغط والتغذية والتشغيل التجريبي والتسليم.")),
+        ("svc-rotating.jpg", ("Rotating equipment", "المعدات الدوّارة"), ("Installation, laser alignment, run tests and overhaul of pumps, compressors and turbines.", "نصب ومحاذاة بالليزر واختبارات تشغيل وعَمرة المضخات والكابسات والتوربينات.")),
         ("svc-maintenance.jpg", ("Maintenance", "الصيانة"), ("Preventive and corrective maintenance, shutdown support and plant rehabilitation.", "الصيانة الوقائية والتصحيحية ودعم التوقفات وإعادة تأهيل المحطات.")),
         ("svc-manpower.jpg", ("Manpower supply", "تجهيز الكوادر"), ("Engineers, supervisors, technicians and skilled crews for projects and shutdowns.", "مهندسون ومشرفون وفنيون وفرق ماهرة للمشاريع والتوقفات."))]
 
@@ -208,12 +209,12 @@ REG = [("2023–24", ("Water Injection Project: mechanical, E&I construction and
        ("2014", ("New Taza Power Plant", "محطة تازة الجديدة"), ("Kirkuk", "كركوك"), ("", ""), "power", "pr-newtaza.jpg"),
        ("2013–14", ("Rumaila Gas Power Plant, 1,450 MW", "محطة الرميلة الغازية، 1450 ميغاواط"), ("Basra", "البصرة"), ("", ""), "power", "pr-rumaila.jpg"),
        ("2013", ("Erbil Refinery Stage 3 — construction, pre-commissioning & commissioning", "مصفى أربيل المرحلة 3 — إنشاء وما قبل التشغيل والتشغيل"), ("Erbil", "أربيل"), ("", ""), "oil", "pr-erbilref-units.jpg"),
-       ("2011–13", ("Erbil Refinery Stages 1 and 2 — construction, pre-commissioning & commissioning", "مصفى أربيل المرحلتان 1 و2 — إنشاء وما قبل التشغيل والتشغيل"), ("Erbil", "أربيل"), ("", ""), "oil", "pr-erbilref12.jpg"),
+       ("2011–13", ("Erbil Refinery Stages 1 and 2 — construction, pre-commissioning & commissioning", "مصفى أربيل المرحلتان 1 و2 — إنشاء وما قبل التشغيل والتشغيل"), ("Erbil", "أربيل"), ("", ""), "oil", "pr-compressor.jpg"),
        ("2010–17", ("Erbil Refinery Units 2, 3, 4 and 5 (A, B, C) — construction, pre-commissioning & commissioning", "مصفى أربيل الوحدات 2 و3 و4 و5 (A وB وC) — إنشاء وما قبل التشغيل والتشغيل"), ("Erbil", "أربيل"), ("", ""), "oil", "pr-erbilref-units.jpg"),
        ("2010–11", ("Civil works for 30-ton boiler, Baiji Refinery", "أعمال مدنية لمرجل 30 طن، مصفى بيجي"), ("Baiji", "بيجي"), ("North Refineries Co.", "شركة مصافي الشمال"), "oil", "pr-baiji.jpg"),
        ("2009–10", ("Sulaymaniyah Gas Power Plant", "محطة السليمانية الغازية"), ("Sulaymaniyah", "السليمانية"), ("", ""), "power", "pr-sulaymaniyah.jpg"),
        ("2009–10", ("Steel structure, firefighting truck loading area", "هيكل حديدي، منطقة تحميل صهاريج الإطفاء"), ("Iraq", "العراق"), ("North Refineries Co.", "شركة مصافي الشمال"), "oil", "pr-nrc-steel.jpg"),
-       ("2007–08", ("Erection of 9 storage tanks, 300,000 m³", "نصب 9 خزانات خزن، 300,000 م³"), ("Iraq", "العراق"), ("North Refineries Co.", "شركة مصافي الشمال"), "oil", "pr-nrc-tanks.jpg"),
+       ("2007–08", ("Erection of 9 storage tanks, 300,000 m³", "نصب 9 خزانات بسعة 300,000 م³"), ("Iraq", "العراق"), ("North Refineries Co.", "شركة مصافي الشمال"), "oil", "pr-nrc-tanks.jpg"),
        ("2007–08", ("Rehabilitation of Mullah Power Plant", "إعادة تأهيل محطة كهرباء الملا"), ("Kirkuk", "كركوك"), ("", ""), "power", "pr-mullah.jpg"),
        ("2007", ("Kirkuk Water Treatment Plant", "محطة معالجة مياه كركوك"), ("Kirkuk", "كركوك"), ("", ""), "water", "pr-kirkukwater.jpg"),
        ("2006–07", ("Erbil Gas Power Station, 500 MVA", "محطة أربيل الغازية، 500 م.ف.أ"), ("Erbil", "أربيل"), ("", ""), "power", "pr-erbilgas.jpg"),
@@ -222,26 +223,26 @@ REG = [("2023–24", ("Water Injection Project: mechanical, E&I construction and
 SECT = {"oil": ("Oil & gas", "نفط وغاز"), "power": ("Power", "طاقة"), "water": ("Water", "مياه"), "ind": ("Industrial", "صناعي")}
 
 CLIENTS = [("Ministry of Electricity", "وزارة الكهرباء"), ("Ministry of Oil", "وزارة النفط"), ("KAR Group", "مجموعة كار"), ("Bechtel", "بكتل"), ("Hyundai Engineering", "هيونداي للهندسة"),
-           ("Siemens Westinghouse", "سيمنز وستنگهاوس"), ("Elsewedy Electric", "السويدي إلكتريك"), ("Dana Gas", "دانة غاز"), ("Weatherford", "ويذرفورد"), ("BHEL", "BHEL"), ("POSCO", "بوسكو"), ("North Refineries Co.", "شركة مصافي الشمال")]
+           ("Siemens Westinghouse", "سيمنز وستنجهاوس"), ("Elsewedy Electric", "السويدي إلكتريك"), ("Dana Gas", "دانة غاز"), ("Weatherford", "ويذرفورد"), ("BHEL", "BHEL"), ("POSCO", "بوسكو"), ("North Refineries Co.", "شركة مصافي الشمال")]
 
 
 def p_index(lang):
     facts = [("20+", L(lang, "years of team experience since 2004", "سنة خبرة للفريق منذ 2004")), ("21", L(lang, "major projects delivered", "مشروعاً كبيراً منجزاً")),
-             ("18", L(lang, "clients served", "عميلاً خدمناهم")), ("2011", L(lang, "Technology World founded", "تأسيس عالم التكنلوجيا"))]
+             ("19", L(lang, "clients served", "عميلاً خدمناهم")), ("2011", L(lang, "Technology World founded", "تأسيس عالم التكنلوجيا"))]
     fx = "".join(f'<div><strong class="ltr">{a}</strong><span>{b}</span></div>' for a, b in facts)
-    svc = "".join(f'<a class="card" href="{url(lang, "services")}" style="text-decoration:none;color:inherit"><img src="/{i}" alt="" loading="lazy"><div class="in"><h3>{L(lang, *t)}</h3><p>{L(lang, *d)}</p></div></a>' for i, t, d in SVCS[2:5])
-    feat = "".join(f'<figure><img src="/{im}" alt="" loading="lazy" style="aspect-ratio:4/3"><figcaption><b style="color:var(--navy)">{L(lang, *n)}</b><br>{L(lang, *c) or ""} · <span class="ltr">{y}</span></figcaption></figure>' for y, n, loc, c, s, im in [REG[0], REG[2], REG[8]])
+    svc = "".join(f'<a class="card" href="{url(lang, "services")}" style="text-decoration:none;color:inherit"><img src="/{i}" alt="{html.escape(L(lang, *t))}" loading="lazy"><div class="in"><h3>{L(lang, *t)}</h3><p>{L(lang, *d)}</p></div></a>' for i, t, d in SVCS[2:5])
+    feat = "".join(f'<figure><img src="/{im}" alt="{html.escape(L(lang, *n))}" loading="lazy" style="aspect-ratio:4/3"><figcaption><b style="color:var(--navy)">{L(lang, *n)}</b><br>{L(lang, *c) or ""} · <span class="ltr">{y}</span></figcaption></figure>' for y, n, loc, c, s, im in [REG[0], REG[2], REG[8]])
     cl = " · ".join(L(lang, *c) for c in CLIENTS)
     body = f"""<section class="hero" style="padding:0"><img src="/hero.jpg" alt="" fetchpriority="high">
 <div class="wrap"><div class="kicker" style="color:#9DBBE0">{L(lang, "Electro-mechanical contractor · Iraq", "مقاول كهروميكانيكي · العراق")}</div>
-<h1>{L(lang, "Power. Oil. Built and started up.", "طاقة. نفط. نبنيها ونشغّلها.")}</h1>
+<h1>{L(lang, "Power. Oil. Built and commissioned.", "طاقة. نفط. نبنيها ونسلّمها للتشغيل.")}</h1>
 <p>{L(lang, "Mechanical, electrical and instrumentation construction, pre-commissioning and commissioning for power stations, refineries, substations and water plants across Iraq.", "إنشاء الأعمال الميكانيكية والكهربائية والآلات الدقيقة وما قبل التشغيل والتشغيل لمحطات الطاقة والمصافي ومحطات التحويل ومحطات المياه في عموم العراق.")}</p>
 <div class="actions"><a class="btn red" href="{url(lang, 'contact')}">{L(lang, "Request a quotation", "اطلب عرض سعر")}</a><a class="btn glass" href="{url(lang, 'projects')}">{L(lang, "See our projects", "شاهد مشاريعنا")}</a></div></div>
 <div class="facts"><div class="wrap">{fx}</div></div></section>
 <section><div class="wrap grid2"><div><div class="kicker">{L(lang, "About us", "من نحن")}</div><h2>{L(lang, "Two specialist firms, one contractor", "شركتان متخصصتان، مقاول واحد")}</h2></div>
 <div><p class="lead">{L(lang, "Technology World combines rotating-equipment expertise with power and oil construction. Since 2004 our team has worked for ministries, national operators and international EPC contractors from Basra to Kurdistan.", "تجمع عالم التكنلوجيا بين خبرة المعدات الدوّارة وإنشاءات الطاقة والنفط. منذ 2004 عمل فريقنا مع الوزارات والمشغّلين الوطنيين ومقاولي EPC العالميين من البصرة إلى كوردستان.")}</p>
 <a class="btn line" href="{url(lang, 'about')}">{L(lang, "Our story", "قصتنا")}</a></div></div></section>
-<section class="alt"><div class="wrap"><div class="kicker">{L(lang, "Services", "الخدمات")}</div><h2 style="margin-bottom:32px">{L(lang, "From first drawing to first start-up", "من أول رسم إلى أول تشغيل")}</h2>
+<section class="alt"><div class="wrap"><div class="kicker">{L(lang, "Services", "الخدمات")}</div><h2 style="margin-bottom:32px">{L(lang, "From design to commissioning", "من التصميم إلى التسليم")}</h2>
 <div class="grid3">{svc}</div><p style="margin-top:24px"><a href="{url(lang, 'services')}">{L(lang, "All services →", "كل الخدمات ←")}</a></p></div></section>
 <section><div class="wrap"><div class="kicker">{L(lang, "Projects", "المشاريع")}</div><h2 style="margin-bottom:32px">{L(lang, "Recent and landmark projects", "مشاريع حديثة ومميزة")}</h2>
 <div class="grid3">{feat}</div><p style="margin-top:24px"><a href="{url(lang, 'projects')}">{L(lang, "Full project register →", "سجل المشاريع الكامل ←")}</a></p></div></section>
@@ -252,10 +253,10 @@ def p_index(lang):
 
 
 def p_about(lang):
-    tl = [("2006", L(lang, "Omar Emad El Din co-founds UniTech and manages its projects until 2016.", "يشارك عمر عماد الدين في تأسيس يونيتك ويدير مشاريعها حتى 2016.")),
-          ("2011", L(lang, "Saad Abdul-Jabbar registers Technology World, specialising in alignment, installation and maintenance of pumps, compressors and turbines.", "يسجّل سعد عبد الجبار شركة عالم التكنلوجيا المتخصصة في محاذاة وتنصيب وصيانة المضخات والكابسات والتوربينات.")),
-          ("2017", L(lang, "Omar Emad El Din founds Wide Gate Tech for power and oil construction and E/M/I testing.", "يؤسس عمر عماد الدين شركة وايد گيت تك لإنشاءات الطاقة والنفط وفحوصات الكهرباء والميكانيك والآلات الدقيقة.")),
-          (L(lang, "Today", "اليوم"), L(lang, "Both companies operate as one contractor: Technology World Co.", "تعمل الشركتان كمقاول واحد: شركة عالم التكنلوجيا."))]
+    tl = [("2006", L(lang, "Omar Emad El Din co-founds UniTech and manages its projects until 2016.", "شارك عمر عماد الدين في تأسيس شركة يونيتك، وتولّى إدارة مشاريعها حتى عام 2016.")),
+          ("2011", L(lang, "Saad Abdul-Jabbar registers Technology World, specialising in alignment, installation and maintenance of pumps, compressors and turbines.", "سجّل سعد عبد الجبار شركة عالم التكنلوجيا المتخصصة في محاذاة المضخات والكابسات والتوربينات ونصبها وصيانتها.")),
+          ("2017", L(lang, "Omar Emad El Din founds Wide Gate Tech for power and oil construction and E/M/I testing.", "أسّس عمر عماد الدين شركة وايد غيت تك لإنشاءات الطاقة والنفط وفحوصات الكهرباء والميكانيك والآلات الدقيقة.")),
+          (L(lang, "Today", "اليوم"), L(lang, "Both companies operate as one contractor: Technology World Co.", "تعمل الشركتان اليوم كياناً واحداً باسم شركة عالم التكنلوجيا."))]
     t = "".join(f'<li><b>{a}</b>{b}</li>' for a, b in tl)
     vals = [(("Innovation", "الابتكار"), ("Innovative and sustainable solutions for our clients' evolving needs.", "حلول مبتكرة ومستدامة لاحتياجات عملائنا المتجددة.")),
             (("Excellence", "التميّز"), ("Continuous improvement through our people, processes and technology.", "التحسين المستمر عبر كوادرنا وإجراءاتنا وتقنياتنا.")),
@@ -267,44 +268,44 @@ def p_about(lang):
 <section><div class="wrap grid2"><div><div class="kicker">{L(lang, "Our story", "قصتنا")}</div><h2>{L(lang, "Two specialist firms, one contractor", "شركتان متخصصتان، مقاول واحد")}</h2>
 <p class="lead" style="margin-top:18px">{L(lang, "We are two partners, Omar Emad El Din and Saad Abdul-Jabbar. Each built and ran his own company for over a decade before uniting them as Technology World Co., combining rotating-equipment expertise with power and oil construction.", "نحن شريكان، عمر عماد الدين وسعد عبد الجبار. بنى وأدار كلٌّ منا شركته لأكثر من عشر سنوات قبل أن نوحّدهما في شركة عالم التكنلوجيا، فجمعنا خبرة المعدات الدوّارة مع إنشاءات الطاقة والنفط.")}</p>
 <ul class="timeline">{t}</ul></div>
-<figure><img src="/team.jpg" alt="{L(lang, 'Technology World site team', 'فريق عالم التكنلوجيا في الموقع')}" style="aspect-ratio:4/3"><figcaption>{L(lang, "Our site team on a substation project.", "فريق موقعنا في مشروع محطة تحويل.")}</figcaption></figure></div></section>
-<section class="alt"><div class="wrap grid2"><div class="glasscard" style="background:#fff;border-color:var(--line)"><div class="kicker">{L(lang, "Vision", "الرؤية")}</div><p style="font-size:19px;margin:0">{L(lang, "To be a leading provider of innovative and sustainable solutions in the power and oil sectors.", "أن نكون مزوّداً رائداً للحلول المبتكرة والمستدامة في قطاعي الطاقة والنفط.")}</p></div>
-<div class="glasscard" style="background:#fff;border-color:var(--line)"><div class="kicker">{L(lang, "Mission", "الرسالة")}</div><p style="font-size:19px;margin:0">{L(lang, "To deliver high-quality services that exceed our clients' expectations, safely and on time.", "تقديم خدمات عالية الجودة تتجاوز توقعات عملائنا، بأمان وفي الوقت المحدد.")}</p></div></div>
+<figure><img src="/team.jpg" alt="{L(lang, 'Technology World site team', 'فريق عالم التكنلوجيا في الموقع')}" style="aspect-ratio:4/3"><figcaption>{L(lang, "Our site team on a substation project.", "فريق العمل في أحد مشاريع محطات التحويل.")}</figcaption></figure></div></section>
+<section class="alt"><div class="wrap grid2"><div class="glasscard" style="background:#fff;border-color:var(--line)"><div class="kicker">{L(lang, "Vision", "الرؤية")}</div><p style="font-size:19px;margin:0">{L(lang, "To be the contractor of choice for power and oil projects in Iraq, and to help build the industries we serve.", "أن نكون الخيار الأول لمشاريع الطاقة والنفط في العراق، وأن نُسهم في تطوير القطاعات التي نعمل فيها.")}</p></div>
+<div class="glasscard" style="background:#fff;border-color:var(--line)"><div class="kicker">{L(lang, "Mission", "الرسالة")}</div><p style="font-size:19px;margin:0">{L(lang, "To build, install and commission power and oil facilities safely, to specification and on schedule.", "إنشاء منشآت الطاقة والنفط ونصبها وتشغيلها تجريبياً وفق أعلى معايير السلامة والجودة، وفي المواعيد المحددة.")}</p></div></div>
 <div class="wrap" style="margin-top:28px"><div class="grid4">{v}</div></div></section>
 {cta(lang)}"""
     return L(lang, "About us", "من نحن"), L(lang, "History, vision and values of Technology World Co., an Iraqi electro-mechanical contractor founded in 2011.", "تاريخ ورؤية وقيم شركة عالم التكنلوجيا، مقاول كهروميكانيكي عراقي تأسس عام 2011."), body
 
 
 def p_services(lang):
-    cards = "".join(f'<div class="card"><img src="/{i}" alt="" loading="lazy"><div class="in"><h3>{L(lang, *t)}</h3><p>{L(lang, *d)}</p></div></div>' for i, t, d in SVCS)
+    cards = "".join(f'<div class="card"><img src="/{i}" alt="{html.escape(L(lang, *t))}" loading="lazy"><div class="in"><h3>{L(lang, *t)}</h3><p>{L(lang, *d)}</p></div></div>' for i, t, d in SVCS)
     sectors = L(lang, "Power generation · Substations & transmission · Refineries · Oil & gas field facilities · Water treatment · Industrial plants", "توليد الطاقة · محطات التحويل والنقل · المصافي · منشآت حقول النفط والغاز · معالجة المياه · المصانع")
     eq = [("eq-laser.jpg", ("Laser alignment", "المحاذاة بالليزر")), ("eq-pwht.jpg", ("Post-weld heat treatment", "المعالجة الحرارية بعد اللحام")), ("eq-magnetic.jpg", ("Magnetic particle testing", "الفحص بالجسيمات المغناطيسية")), ("eq-painting.jpg", ("Coating inspection", "فحص الطلاء"))]
-    eqh = "".join(f'<figure><img src="/{i}" alt="" loading="lazy" style="aspect-ratio:4/3"><figcaption>{L(lang, *t)}</figcaption></figure>' for i, t in eq)
-    body = hero(lang, "svc-construction.jpg", L(lang, "Services", "الخدمات"), L(lang, "From first drawing to first start-up", "من أول رسم إلى أول تشغيل"),
-                L(lang, "Engage us for a single scope or the full package: one contractor answers for design, supply, installation and commissioning.", "تعاقد معنا على نطاق واحد أو على الحزمة كاملة: مقاول واحد مسؤول عن التصميم والتجهيز والتنصيب والتشغيل.")) + f"""
+    eqh = "".join(f'<figure><img src="/{i}" alt="{html.escape(L(lang, *t))}" loading="lazy" style="aspect-ratio:4/3"><figcaption>{L(lang, *t)}</figcaption></figure>' for i, t in eq)
+    body = hero(lang, "svc-construction.jpg", L(lang, "Services", "الخدمات"), L(lang, "From design to commissioning", "من التصميم إلى التسليم"),
+                L(lang, "Engage us for a single scope or the full package: one contractor answers for design, supply, installation and commissioning.", "تعاقدوا معنا على جزء من الأعمال أو على المشروع كاملاً، ليتولى مقاول واحد مسؤولية التصميم والتجهيز والنصب والتشغيل التجريبي.")) + f"""
 <section><div class="wrap"><div class="grid3">{cards}<div class="card" style="background:var(--navy);color:#DCE6F2;border:0"><div class="in"><h3 style="color:#fff">{L(lang, "Sectors we serve", "القطاعات التي نخدمها")}</h3><p style="color:#DCE6F2">{sectors}</p></div></div></div></div></section>
-<section class="alt"><div class="wrap grid2"><div><div class="kicker">{L(lang, "Commissioning", "التشغيل")}</div><h2>{L(lang, "Our commissioning sequence", "تسلسل التشغيل لدينا")}</h2>
-<ol style="margin:20px 0 0;padding-inline-start:22px;font-size:18px">{"".join(f"<li>{x}</li>" for x in [L(lang, "Pre-commissioning checks", "فحوصات ما قبل التشغيل"), L(lang, "Energisation & functional tests", "التغذية والاختبارات الوظيفية"), L(lang, "Performance testing", "اختبارات الأداء"), L(lang, "Start-up support", "دعم بدء التشغيل"), L(lang, "Handover documentation", "وثائق التسليم")])}</ol></div>
+<section class="alt"><div class="wrap grid2"><div><div class="kicker">{L(lang, "Commissioning", "التشغيل")}</div><h2>{L(lang, "Our commissioning sequence", "مراحل التشغيل التجريبي")}</h2>
+<ol style="margin:20px 0 0;padding-inline-start:22px;font-size:18px">{"".join(f"<li>{x}</li>" for x in [L(lang, "Pre-commissioning checks", "فحوصات ما قبل التشغيل"), L(lang, "Energisation & functional tests", "التغذية والاختبارات الوظيفية"), L(lang, "Performance testing", "اختبارات الأداء"), L(lang, "Commissioning support", "دعم التشغيل التجريبي"), L(lang, "Handover documentation", "وثائق التسليم")])}</ol></div>
 <div><div class="kicker">{L(lang, "Rotating equipment", "المعدات الدوّارة")}</div><h2>{L(lang, "Our founding specialty", "تخصصنا منذ التأسيس")}</h2>
-<p class="lead" style="margin-top:16px">{L(lang, "Precise alignment cuts vibration, bearing and seal wear, and unplanned downtime. We align to the vendor's tolerance table and record every stage: pipe-loose, pipe-tight, final cold and hot alignment.", "المحاذاة الدقيقة تقلل الاهتزاز وتآكل المحامل والحشوات والتوقفات غير المخطط لها. نحاذي وفق جدول الحدود المسموحة للمصنّع ونوثّق كل مرحلة: قبل ربط الأنابيب وبعده والمحاذاة النهائية على البارد والحار.")}</p></div></div></section>
+<p class="lead" style="margin-top:16px">{L(lang, "Precise alignment cuts vibration, bearing and seal wear, and unplanned downtime. We align to the vendor's tolerance table and record every stage: pipe-loose, pipe-tight, final cold and hot alignment.", "تحدّ المحاذاة الدقيقة من الاهتزاز وتآكل المحامل والحشوات والتوقفات غير المخطط لها. نحاذي وفق جدول الحدود المسموحة للمصنّع ونوثّق كل مرحلة: قبل ربط الأنابيب وبعده والمحاذاة النهائية على البارد والحار.")}</p></div></div></section>
 <section><div class="wrap"><div class="kicker">{L(lang, "Equipment", "المعدات")}</div><h2>{L(lang, "The right equipment on every site", "المعدات المناسبة في كل موقع")}</h2>
-<p class="lead" style="margin:16px 0 28px">{L(lang, "We run a company pickup for site logistics and hire the plant and specialist equipment each job needs directly from trusted suppliers, with valid inspection and calibration certificates.", "نشغّل سيارة بيكاب للشركة لخدمات الموقع، ونستأجر المعدات الثقيلة والمتخصصة التي يحتاجها كل عمل مباشرة من موردين موثوقين، مع شهادات فحص ومعايرة سارية.")}</p>
+<p class="lead" style="margin:16px 0 28px">{L(lang, "We hire the plant and specialist equipment each job needs directly from trusted suppliers, with valid inspection and calibration certificates.", "نستأجر المعدات الثقيلة والمتخصصة التي يحتاجها كل عمل مباشرة من موردين موثوقين، مع شهادات فحص ومعايرة سارية.")}</p>
 <div class="grid4">{eqh}</div></div></section>
 {cta(lang)}"""
-    return L(lang, "Services", "الخدمات"), L(lang, "Engineering, procurement, construction, E&I installation, commissioning, rotating equipment alignment, maintenance and manpower supply in Iraq.", "الهندسة والتجهيز والإنشاء وتنصيب الكهرباء والتشغيل ومحاذاة المعدات الدوّارة والصيانة وتجهيز الكوادر في العراق."), body
+    return L(lang, "Services", "الخدمات"), L(lang, "Engineering, procurement, construction, E&I installation, commissioning, rotating equipment alignment, maintenance and manpower supply in Iraq.", "الهندسة والتجهيز والإنشاء ونصب الأنظمة الكهربائية والتشغيل التجريبي ومحاذاة المعدات الدوّارة والصيانة وتجهيز الكوادر في العراق."), body
 
 
 def p_projects(lang):
     btn = f'<button data-f="all" aria-pressed="true">{L(lang, "All", "الكل")}</button>' + "".join(f'<button data-f="{k}" aria-pressed="false">{L(lang, *v)}</button>' for k, v in SECT.items())
-    rows = "".join(f'<tr data-s="{s}"><td class="img"><img src="/{im}" alt="" loading="lazy"></td><td class="y"><span class="ltr">{y}</span></td><td>{L(lang, *n)}</td><td>{L(lang, *loc)}</td><td>{L(lang, *c)}</td><td><span class="tag t-{s}">{L(lang, *SECT[s])}</span></td></tr>' for y, n, loc, c, s, im in REG)
+    rows = "".join(f'<tr data-s="{s}"><td class="img"><img src="/{im}" alt="{html.escape(L(lang, *n))}" loading="lazy"></td><td class="y"><span class="ltr">{y}</span></td><td>{L(lang, *n)}</td><td>{L(lang, *loc)}</td><td>{L(lang, *c)}</td><td><span class="tag t-{s}">{L(lang, *SECT[s])}</span></td></tr>' for y, n, loc, c, s, im in REG)
     gal = [("pr-compressor.jpg", ("Recycle (H₂) gas compressor packages ×4, Erbil Refinery", "حزم كابسات غاز التدوير (H₂) ×4، مصفى أربيل")), ("pr-khormala-ff.jpg", ("Firefighting PE network, Khormala Power Station", "شبكة إطفاء من البولي إثيلين، محطة كهرباء خورمالة")), ("pr-amine2.jpg", ("Amine Unit-2, Khormala Dome — construction, pre-commissioning & commissioning", "وحدة الأمين-2، قبة خورمالة — إنشاء وما قبل التشغيل والتشغيل"))]
-    g = "".join(f'<figure><img src="/{i}" alt="" loading="lazy" style="aspect-ratio:4/3"><figcaption>{L(lang, *t)}</figcaption></figure>' for i, t in gal)
+    g = "".join(f'<figure><img src="/{i}" alt="{html.escape(L(lang, *t))}" loading="lazy" style="aspect-ratio:4/3"><figcaption>{L(lang, *t)}</figcaption></figure>' for i, t in gal)
     body = hero(lang, "pr-rumaila.jpg", L(lang, "Projects", "المشاريع"), L(lang, "21 projects since 2004", "21 مشروعاً منذ 2004"),
                 L(lang, "Oil & gas, power, water and industrial projects across Iraq, from Basra to the Kurdistan Region.", "مشاريع نفط وغاز وطاقة ومياه وصناعة في عموم العراق، من البصرة إلى إقليم كوردستان.")) + f"""
 <section><div class="wrap"><div class="kicker">{L(lang, "Project register", "سجل المشاريع")}</div><h2 style="margin-bottom:24px">{L(lang, "Project register, 2004–2024", "سجل المشاريع، 2004–2024")}</h2>
 <div class="filters" role="group" aria-label="{L(lang, 'Filter by sector', 'تصفية حسب القطاع')}">{btn}</div>
-<div class="table-wrap"><table class="reg"><thead><tr><th class="img"></th><th>{L(lang, "Year", "السنة")}</th><th>{L(lang, "Project / scope", "المشروع / نطاق العمل")}</th><th>{L(lang, "Location", "الموقع")}</th><th>{L(lang, "Client", "العميل")}</th><th>{L(lang, "Sector", "القطاع")}</th></tr></thead><tbody>{rows}</tbody></table></div>
-<p style="font-size:14px;color:var(--muted);margin-top:12px">{L(lang, "Contract values and completion certificates are available on request.", "قيم العقود وشهادات الإنجاز متوفرة عند الطلب.")}</p></div></section>
+<div class="table-wrap"><table class="reg proj"><thead><tr><th class="img"></th><th>{L(lang, "Year", "السنة")}</th><th>{L(lang, "Project / scope", "المشروع / نطاق العمل")}</th><th>{L(lang, "Location", "الموقع")}</th><th>{L(lang, "Client", "العميل")}</th><th>{L(lang, "Sector", "القطاع")}</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p style="font-size:14px;color:var(--muted);margin-top:12px">{L(lang, "Contract values and completion certificates are available on request. Projects before 2011 reflect the experience of our partners and team before the company was formed.", "قيم العقود وشهادات الإنجاز متوفرة عند الطلب. وتعكس المشاريع المنفّذة قبل عام 2011 خبرة الشركاء وكادر العمل قبل تأسيس الشركة.")}</p></div></section>
 <section class="alt"><div class="wrap"><div class="kicker">{L(lang, "On site", "من المواقع")}</div><h2 style="margin-bottom:28px">{L(lang, "Construction highlights", "أبرز أعمال الإنشاء")}</h2><div class="grid3">{g}</div></div></section>
 {cta(lang)}"""
     return L(lang, "Projects", "المشاريع"), L(lang, "Project register of Technology World Co.: refineries, gas power plants, 400/132 kV substations, water and industrial projects in Iraq.", "سجل مشاريع شركة عالم التكنلوجيا: مصافي ومحطات طاقة غازية ومحطات تحويل 400/132 ك.ف ومشاريع مياه وصناعة في العراق."), body
@@ -316,16 +317,16 @@ def p_hse(lang):
            L(lang, "Permit to work for hot work, heights, confined space, electrical, lifting, excavation and H2S", "تصاريح العمل للأعمال الساخنة والمرتفعات والأماكن المحصورة والكهرباء والرفع والحفر وغاز H2S"),
            L(lang, "Lock-out / tag-out for electrical and rotating equipment", "العزل والإقفال للكهرباء والمعدات الدوّارة"),
            L(lang, "Stop Work Authority for every worker", "صلاحية إيقاف العمل لكل عامل"),
-           L(lang, "An HSE officer on every project, reporting directly to the Managing Director", "ضابط سلامة لكل مشروع يرتبط مباشرة بالمدير المفوض"),
+           L(lang, "An HSE officer on every project, reporting directly to the Managing Director", "مسؤول سلامة لكل مشروع يرتبط مباشرةً بالمدير المفوض"),
            L(lang, "Daily toolbox talks, weekly inspections, incident reporting and investigation", "حديث سلامة يومي وفحوصات أسبوعية والإبلاغ عن الحوادث والتحقيق فيها")]
     qa = [L(lang, "QA/QC Manual TW-QA-MAN-001", "دليل ضبط وتأكيد الجودة TW-QA-MAN-001"), L(lang, "Inspection and test plan agreed with the client for every scope", "خطة فحص واختبار متفق عليها مع العميل لكل نطاق عمل"),
           L(lang, "A QC inspector assigned to every project", "مفتش جودة مكلَّف لكل مشروع"), L(lang, "Alignment, electrical test and weld inspection records", "سجلات المحاذاة والفحوصات الكهربائية وفحص اللحام"),
           L(lang, "Calibrated test equipment with valid certificates", "أجهزة فحص معايَرة بشهادات سارية"), L(lang, "Complete handover dossiers", "ملفات تسليم كاملة")]
-    tg = [("0", L(lang, "fatalities target", "هدف الوفيات")), ("0", L(lang, "lost-time injuries target", "هدف الإصابات المضيّعة للوقت")), ("100%", L(lang, "tasks with RA/JSA before start", "من المهام بتقييم مخاطر قبل البدء"))]
+    tg = [("0", L(lang, "fatalities target", "هدف الوفيات")), ("0", L(lang, "lost-time injuries target", "هدف الإصابات المضيّعة للوقت")), ("100%", L(lang, "tasks with RA/JSA before start", "من المهام بتقييم مخاطر مسبق"))]
     tgh = "".join(f'<div class="card"><div class="in"><strong class="ltr" style="font-family:Archivo,sans-serif;font-size:40px;color:var(--navy)">{a}</strong><p>{b}</p></div></div>' for a, b in tg)
     body = hero(lang, "eq-sandblast.jpg", L(lang, "HSE & Quality", "السلامة والجودة"), L(lang, "Safety and quality, written down and used", "السلامة والجودة مكتوبة ومطبّقة"),
                 L(lang, "Our systems are documented, applied on every site, and available for client review.", "أنظمتنا موثّقة ومطبّقة في كل موقع ومتاحة لمراجعة العميل.")) + f"""
-<section><div class="wrap"><div class="quote">{L(lang, "All incidents are preventable. No job is so urgent that it cannot be done safely.", "جميع الحوادث يمكن منعها. لا يوجد عمل مستعجل إلى درجة لا يمكن معها إنجازه بأمان.")}</div>
+<section><div class="wrap"><div class="quote">{L(lang, "All incidents are preventable. No job is so urgent that it cannot be done safely.", "جميع الحوادث يمكن منعها، ولا يوجد عمل عاجل إلى حدٍّ يبرّر تنفيذه دون أمان.")}</div>
 <div class="grid2" style="margin-top:44px"><div><h2 style="font-size:32px;margin-bottom:18px">{L(lang, "Health, safety & environment", "الصحة والسلامة والبيئة")}</h2>{li(hse)}</div>
 <div><h2 style="font-size:32px;margin-bottom:18px">{L(lang, "Quality", "الجودة")}</h2>{li(qa)}</div></div></div></section>
 <section class="alt"><div class="wrap"><div class="kicker">{L(lang, "Our targets", "أهدافنا")}</div><div class="grid3">{tgh}</div>
@@ -367,22 +368,22 @@ def p_cert(lang):
 def p_team(lang):
     disc = [L(lang, *x) for x in [("Mechanical", "الميكانيك"), ("Electrical", "الكهرباء"), ("Instrumentation", "الآلات الدقيقة"), ("Civil", "المدني"), ("Commissioning", "التشغيل"), ("Protection systems", "أنظمة الحماية"), ("Cathodic protection", "الحماية الكاثودية"), ("DCS", "DCS"), ("Planning", "التخطيط"), ("Skilled technicians", "فنيون مهرة")]]
     body = hero(lang, "team.jpg", L(lang, "Team", "فريقنا"), L(lang, "Who runs the work", "من يدير العمل"),
-                L(lang, "A flat structure, so decisions on site are made quickly and HSE has a direct line to the top.", "هيكل مسطّح، فتُتخذ القرارات في الموقع بسرعة ويكون للسلامة خط مباشر إلى الإدارة العليا.")) + f"""
+                L(lang, "A flat structure, so decisions on site are made quickly and HSE has a direct line to the top.", "هيكل إداري مختصر يسرّع اتخاذ القرار في الموقع، ويمنح السلامة ارتباطاً مباشراً بالإدارة العليا.")) + f"""
 <section><div class="wrap"><div class="org">
 <div class="b top">{L(lang, "Managing Director", "المدير المفوض")}</div><div class="v"></div><div class="h" style="width:min(300px,60%)"></div>
 <div class="row"><div><div class="v"></div><div class="b mid">{L(lang, "Deputy Managing Director", "معاون المدير")}</div></div><div><div class="v"></div><div class="b mid">{L(lang, "E&I Manager", "مدير الكهرباء والآلات الدقيقة")}</div></div></div>
 <div class="v"></div><div class="h"></div>
-<div class="row"><div><div class="v"></div><div class="b">{L(lang, "Technical / site managers", "المدراء الفنيون ومدراء المواقع")}</div></div><div><div class="v"></div><div class="b hse">{L(lang, "HSE Officer (per project)", "ضابط السلامة (لكل مشروع)")}</div></div><div><div class="v"></div><div class="b">{L(lang, "QC Inspector (per project)", "مفتش الجودة (لكل مشروع)")}</div></div><div><div class="v"></div><div class="b">{L(lang, "Planning & administration", "التخطيط والإدارة")}</div></div></div>
+<div class="row"><div><div class="v"></div><div class="b">{L(lang, "Technical / site managers", "المدراء الفنيون ومدراء المواقع")}</div></div><div><div class="v"></div><div class="b hse">{L(lang, "HSE Officer (per project)", "مسؤول السلامة (لكل مشروع)")}</div></div><div><div class="v"></div><div class="b">{L(lang, "QC Inspector (per project)", "مفتش الجودة (لكل مشروع)")}</div></div><div><div class="v"></div><div class="b">{L(lang, "Planning & administration", "التخطيط والإدارة")}</div></div></div>
 </div></div></section>
 <section class="alt"><div class="wrap"><div class="kicker">{L(lang, "Disciplines", "الاختصاصات")}</div><h2 style="margin-bottom:20px">{L(lang, "Engineering and site teams", "فرق الهندسة والمواقع")}</h2>
-<p style="font-size:19px">{" · ".join(disc)}</p><p class="lead">{L(lang, "Site teams scale up with skilled technicians and specialist crews for each project.", "تتوسع فرق المواقع بفنيين مهرة وفرق متخصصة حسب كل مشروع.")}</p></div></section>
+<p style="font-size:19px">{" · ".join(disc)}</p><p class="lead">{L(lang, "Site teams scale up with skilled technicians and specialist crews for each project.", "يُعزَّز فريق الموقع بفنيين مهرة وفرق متخصصة وفق متطلبات كل مشروع.")}</p></div></section>
 {cta(lang)}"""
     return L(lang, "Team", "فريقنا"), L(lang, "Organisation and engineering disciplines of Technology World Co.", "الهيكل التنظيمي والاختصاصات الهندسية لشركة عالم التكنلوجيا."), body
 
 
 def p_careers(lang):
     roles = [L(lang, *x) for x in [("Mechanical and rotating-equipment engineers", "مهندسو ميكانيك ومعدات دوّارة"), ("Electrical and instrumentation engineers and technicians", "مهندسو وفنيو كهرباء وآلات دقيقة"),
-             ("Commissioning engineers", "مهندسو تشغيل"), ("HSE officers (NEBOSH / IOSH)", "ضباط سلامة (NEBOSH / IOSH)"), ("QC inspectors", "مفتشو جودة"), ("Fitters, welders, electricians and riggers", "فيترية ولحّامون وكهربائيون وعمال رفع")]]
+             ("Commissioning engineers", "مهندسو تشغيل"), ("HSE officers (NEBOSH / IOSH)", "مسؤولو سلامة (NEBOSH / IOSH)"), ("QC inspectors", "مفتشو جودة"), ("Fitters, welders, electricians and riggers", "فنيو تركيب ولحام وكهرباء ورفع")]]
     subj = "Job%20application%20-%20Technology%20World"
     body = hero(lang, "svc-manpower.jpg", L(lang, "Careers", "الوظائف"), L(lang, "Build Iraq's power and oil plants with us", "ابنِ معنا محطات الطاقة والنفط في العراق"),
                 L(lang, "We hire engineers, supervisors and skilled crews for projects across Iraq.", "نوظّف مهندسين ومشرفين وفرقاً ماهرة لمشاريع في عموم العراق.")) + f"""
@@ -392,7 +393,7 @@ def p_careers(lang):
 <p style="margin-top:16px"><a class="btn red" href="mailto:{EMAIL}?subject={subj}">{L(lang, "Email your CV", "أرسل سيرتك الذاتية")}</a></p>
 <p style="margin-top:12px">{L(lang, "We are an equal-opportunity employer. Safety training is provided before site work.", "نوفّر فرصاً متكافئة للجميع، وتدريب سلامة قبل العمل في الموقع.")}</p></div></div></div></section>
 {cta(lang)}"""
-    return L(lang, "Careers", "الوظائف"), L(lang, "Jobs for engineers, technicians, HSE officers and skilled crews at Technology World Co. in Iraq.", "وظائف للمهندسين والفنيين وضباط السلامة والفرق الماهرة في شركة عالم التكنلوجيا في العراق."), body
+    return L(lang, "Careers", "الوظائف"), L(lang, "Jobs for engineers, technicians, HSE officers and skilled crews at Technology World Co. in Iraq.", "وظائف للمهندسين والفنيين ومسؤولي السلامة والفرق الماهرة في شركة عالم التكنلوجيا في العراق."), body
 
 
 def p_contact(lang):
@@ -402,7 +403,7 @@ def p_contact(lang):
 <li><small>{L(lang, "Phone", "الهاتف")}</small><a href="tel:+9647703993247" class="ltr">{PHONE_SAAD}</a><br><a href="tel:+9647706920939" class="ltr">{PHONE_YAZEN}</a></li>
 <li><small>{L(lang, "Email", "البريد الإلكتروني")}</small><a href="mailto:{EMAIL}">{EMAIL}</a></li>
 <li><small>{L(lang, "Head office", "المقر الرئيسي")}</small><span>{L(lang, "MRF 4 Towers, Erbil, Kurdistan Region, Iraq", "أبراج MRF 4، أربيل، إقليم كوردستان، العراق")}</span></li>
-<li><small>LinkedIn</small><a href="{LI}" rel="noopener">Technology World Co.</a></li></ul>
+<li><small>LinkedIn</small><a href="{LI}" rel="noopener" dir="ltr">Technology World Co.</a></li></ul>
 <p style="margin-top:20px"><a class="btn line" href="https://wa.me/9647706920939">{L(lang, "Message us on WhatsApp", "راسلنا على واتساب")}</a></p></div>
 <form class="enq" id="enq"><h2 style="font-size:28px">{L(lang, "Send an enquiry", "أرسل استفساراً")}</h2>
 <label>{L(lang, "Name", "الاسم")}<input name="n" required autocomplete="name"></label>
