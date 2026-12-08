@@ -179,7 +179,7 @@ document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('clic
 """
 
 
-HERO_POS = {"team.jpg": "50% 15%", "svc-manpower.jpg": "50% 38%", "eq-pumps.jpg": "50% 55%"}  # keep faces in frame
+HERO_POS = {"team.jpg": "50% 38%", "svc-manpower.jpg": "50% 38%", "eq-pumps.jpg": "50% 55%"}  # keep faces in frame
 
 
 def hero(lang, img, kicker, title, sub, small=True, extra=""):
@@ -272,7 +272,7 @@ def p_about(lang):
 <section><div class="wrap grid2"><div><div class="kicker">{L(lang, "Our story", "قصتنا")}</div><h2>{L(lang, "Two specialist firms, one contractor", "شركتان متخصصتان، مقاول واحد")}</h2>
 <p class="lead" style="margin-top:18px">{L(lang, "We are two partners, Omar Emad El Din and Saad Abdul-Jabbar. Each built and ran his own company for over a decade before uniting them as Technology World Co., combining rotating-equipment expertise with power and oil construction.", "نحن شريكان، عمر عماد الدين وسعد عبد الجبار. بنى وأدار كلٌّ منا شركته لأكثر من عشر سنوات قبل أن نوحّدهما في شركة عالم التكنلوجيا، فجمعنا خبرة المعدات الدوّارة مع إنشاءات الطاقة والنفط.")}</p>
 <ul class="timeline">{t}</ul></div>
-<figure><img src="/team.jpg" alt="{L(lang, 'Technology World site team', 'فريق عالم التكنلوجيا في الموقع')}" style="aspect-ratio:4/3"><figcaption>{L(lang, "Our site team on a substation project.", "فريق العمل في أحد مشاريع محطات التحويل.")}</figcaption></figure></div></section>
+<figure><img src="/team.jpg" alt="{L(lang, 'Technology World site team', 'فريق عالم التكنلوجيا في الموقع')}" style="aspect-ratio:4/3"><figcaption>{L(lang, "Our site team.", "فريق العمل في الموقع.")}</figcaption></figure></div></section>
 <section class="alt"><div class="wrap grid2"><div class="glasscard" style="background:#fff;border-color:var(--line)"><div class="kicker">{L(lang, "Vision", "الرؤية")}</div><p style="font-size:19px;margin:0">{L(lang, "To be the contractor of choice for power and oil projects in Iraq, and to help build the industries we serve.", "أن نكون الخيار الأول لمشاريع الطاقة والنفط في العراق، وأن نُسهم في تطوير القطاعات التي نعمل فيها.")}</p></div>
 <div class="glasscard" style="background:#fff;border-color:var(--line)"><div class="kicker">{L(lang, "Mission", "الرسالة")}</div><p style="font-size:19px;margin:0">{L(lang, "To build, install and commission power and oil facilities safely, to specification and on schedule.", "إنشاء منشآت الطاقة والنفط ونصبها وتشغيلها تجريبياً وفق أعلى معايير السلامة والجودة، وفي المواعيد المحددة.")}</p></div></div>
 <div class="wrap" style="margin-top:28px"><div class="grid4">{v}</div></div></section>
